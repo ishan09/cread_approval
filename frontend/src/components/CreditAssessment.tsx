@@ -70,8 +70,8 @@ const CreditAssessment: React.FC = () => {
     setError('');
     
     // Validate inputs
-    const income = parseFloat(financialInfo.monthly_income);
-    const expenses = parseFloat(financialInfo.monthly_expenses);
+    const income = parseInt(financialInfo.monthly_income);
+    const expenses = parseInt(financialInfo.monthly_expenses);
     
     if (income < 0 || expenses < 0) {
       setError('Income and expenses must be non-negative numbers');
@@ -104,8 +104,8 @@ const CreditAssessment: React.FC = () => {
         email,
         risk_assessment: riskAssessment,
         financial_info: {
-          monthly_income: parseFloat(financialInfo.monthly_income),
-          monthly_expenses: parseFloat(financialInfo.monthly_expenses)
+          monthly_income: parseInt(financialInfo.monthly_income),
+          monthly_expenses: parseInt(financialInfo.monthly_expenses)
         },
         credit_amount: creditResult?.credit_amount
       });
@@ -209,12 +209,12 @@ const CreditAssessment: React.FC = () => {
           <input
             type="number"
             min="0"
-            step="0.01"
+            step="1"
             required
             value={financialInfo.monthly_income}
             onChange={(e) => setFinancialInfo(prev => ({ ...prev, monthly_income: e.target.value }))}
             className="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
-            placeholder="Enter your total monthly income"
+            placeholder="Enter your total monthly income (whole dollars)"
           />
         </div>
         
@@ -225,12 +225,12 @@ const CreditAssessment: React.FC = () => {
           <input
             type="number"
             min="0"
-            step="0.01"
+            step="1"
             required
             value={financialInfo.monthly_expenses}
             onChange={(e) => setFinancialInfo(prev => ({ ...prev, monthly_expenses: e.target.value }))}
             className="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
-            placeholder="Enter your total monthly expenses"
+            placeholder="Enter your total monthly expenses (whole dollars)"
           />
         </div>
         
