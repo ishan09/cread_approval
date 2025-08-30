@@ -31,8 +31,7 @@ defmodule CredApproveWeb.ConnCase do
     end
   end
 
-  setup tags do
-    CredApprove.DataCase.setup_sandbox(tags)
+  setup _tags do
     {:ok, conn: Phoenix.ConnTest.build_conn()}
   end
 end

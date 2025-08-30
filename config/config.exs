@@ -8,7 +8,6 @@
 import Config
 
 config :cred_approve,
-  ecto_repos: [CredApprove.Repo],
   generators: [timestamp_type: :utc_datetime]
 
 # Configures the endpoint
