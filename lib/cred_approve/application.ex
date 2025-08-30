@@ -13,6 +13,8 @@ defmodule CredApprove.Application do
       {Phoenix.PubSub, name: CredApprove.PubSub},
       # Start the Finch HTTP client for sending emails
       {Finch, name: CredApprove.Finch},
+      # Start ChromicPDF for PDF generation
+      ChromicPDF,
       # Start to serve requests, typically the last entry
       CredApproveWeb.Endpoint
     ]

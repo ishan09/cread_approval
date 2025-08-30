@@ -42,7 +42,8 @@ defmodule CredApprove.MixProject do
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.1.1"},
       {:bandit, "~> 1.5"},
-      {:cors_plug, "~> 3.0"}
+      {:cors_plug, "~> 3.0"},
+      {:chromic_pdf, "~> 1.17"}
     ]
   end
 

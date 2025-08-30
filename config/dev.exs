@@ -62,5 +62,12 @@ config :phoenix, :stacktrace_depth, 20
 # Initialize plugs at runtime for faster development compilation
 config :phoenix, :plug_init_mode, :runtime
 
+# Configure Swoosh for development - use local adapter to see emails in browser
+config :cred_approve, CredApprove.Mailer,
+  adapter: Swoosh.Adapters.Local
+
+# Enable Swoosh mailbox preview in development
+config :swoosh, local: true
+
 # Disable swoosh api client as it is only required for production adapters.
 config :swoosh, :api_client, false
