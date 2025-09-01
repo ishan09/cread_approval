@@ -42,6 +42,10 @@ A credit approval web application built with Elixir/Phoenix backend and React fr
 - **Node.js** (>= 18)
 - **npm** or **yarn**
 
+### PDF Generation Requirements
+- **Chromium or Chrome** - Required for PDF generation via ChromicPDF
+  - **macOS**: `brew install chromium` or `brew install --cask google-chrome`
+
 ## Setup Instructions
 
 ### 1. Install Backend Dependencies
@@ -186,6 +190,25 @@ Send approval details via email
 ## Email Configuration
 
 The application uses Phoenix's default Swoosh mailer configuration. For development, emails are logged to the console. For production, configure your preferred email adapter in `config/prod.exs`.
+
+### Accessing Development Emails
+In development mode, sent emails can be viewed at:
+- **Swoosh Mailbox**: http://localhost:4000/dev/mailbox
+
+## PDF Generation
+
+The application uses **ChromicPDF** to generate PDF attachments for credit approval emails. 
+
+### Prerequisites
+- Chromium or Chrome browser must be installed
+- Optional: Ghostscript for PDF/A support
+
+### Configuration
+PDF generation is automatically configured and will:
+- Generate HTML-based email content
+- Convert to PDF using ChromicPDF
+- Attach PDF to approval emails
+- Fallback gracefully if PDF generation fails
 
 ## Development Notes
 
